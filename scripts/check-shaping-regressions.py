@@ -85,6 +85,8 @@ def check_mvs_direction(hb_shape: str, direction: str) -> bool:
     label, codepoints = MVS_CASE
     command = [hb_shape, f"--direction={direction}", "--language=mn",
                "--script=Mong", "-u", codepoints, str(FONT)]
+    if direction == "ttb":
+        command.insert(1, "--features=rclt=1")
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode:
         print(f"FAIL {label} ({direction}): hb-shape exited {result.returncode}")

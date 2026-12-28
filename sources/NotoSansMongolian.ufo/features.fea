@@ -9379,3 +9379,16 @@ feature mark {
     language TOD;
     lookup Ib.marks.posit;
 } mark;
+
+# Vertical Mongolian shaping: ensure the MVS chachlag sequence is applied
+# by HarfBuzz's default required-ligature stage as well as the horizontal
+# rclt stage. Keep this scoped to the Mongolian default language system.
+feature rlig {
+    script mong;
+    language dflt;
+    lookup MNG:chachlag_onset;
+    lookup IIb.chachlag_onset.mvs;
+    lookup _.narrow;
+    lookup MNG:chachlag;
+    lookup IIb.cleanup.mvs.wide;
+} rlig;

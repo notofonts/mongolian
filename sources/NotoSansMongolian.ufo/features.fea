@@ -9388,7 +9388,7 @@ feature rlig {
     language dflt;
     # Match the default vertical glyph sequence directly before default-ignorable
     # handling can turn MVS into space. Horizontal rclt retains the full rules.
-    sub u1828.A.fina' uni180E u1821.A.isol by u1828.N.fina.mvs mvs.narrow u1821.Aa.isol;
+    sub u1828.A.fina' mvs u1821.A.isol by u1828.N.fina.mvs mvs.narrow u1821.Aa.isol;
     lookup III.mvs.preserving.A;
     lookup MNG:chachlag_onset;
     lookup IIb.chachlag_onset.mvs;

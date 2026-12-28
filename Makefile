@@ -1,4 +1,4 @@
-SOURCES=$(shell python3 scripts/read-config.py --sources | sed 's/[^-a-zA-Z._\/ ]//')
+SOURCES=$(shell python3 scripts/read-config.py --sources | sed 's/[^-a-zA-Z._\\/ ]//')
 help:
 	@echo "###"
 	@echo "# Build targets"
@@ -37,8 +37,11 @@ test: venv build.stamp shaping
 # expectations stored in qa/shaping_tests/ with fontspector. Regenerate the expectations with
 # `python scripts/gen_shaping_tests.py --write --conformant-only` after a change to shaping,
 # and refresh a hand-written file with `python scripts/gen_shaping_tests.py --refresh FILE`.
+# The final check pins the eight glyph-selection cases reported in notofonts/mongolian#56.
+# It requires the HarfBuzz hb-shape command-line utility.
 shaping: venv build.stamp
 	. venv/bin/activate; python3 scripts/gen_shaping_tests.py
+	. venv/bin/activate; python3 scripts/check-shaping-regressions.py
 	. venv/bin/activate; fontspector --configuration fontspector.json --profile googlefonts -c shaping fonts/NotoSansMongolian/googlefonts/ttf/*.ttf
 
 proof: venv build.stamp

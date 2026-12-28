@@ -73,6 +73,33 @@ CASES = [
 ]
 
 
+# MVS shaping must also run in vertical writing. Verify default feature activation
+# in both directions against the actual glyphs selected by HarfBuzz.
+MVS_CASE = (
+    "ᠰᠢᠨ᠎ᠡ",
+    "U+1830,U+1822,U+1828,U+180E,U+1821",
+)
+MVS_REQUIRED = ("u1828.N.fina.mvs", "mvs.narrow", "u1821.Aa.isol")
+
+def check_mvs_direction(hb_shape: str, direction: str) -> bool:
+    label, codepoints = MVS_CASE
+    command = [hb_shape, f"--direction={direction}", "--language=mn",
+               "--script=Mong", "-u", codepoints, str(FONT)]
+    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    if result.returncode:
+        print(f"FAIL {label} ({direction}): hb-shape exited {result.returncode}")
+        print(result.stderr.strip())
+        return False
+    output = result.stdout.strip()
+    missing = [name for name in MVS_REQUIRED if name not in output]
+    if missing:
+        print(f"FAIL {label} ({direction})")
+        print("  missing expected glyph(s): " + ", ".join(missing))
+        print("  actual: " + output)
+        return False
+    print(f"PASS {label} ({direction})")
+    return True
+
 def main() -> int:
     hb_shape = shutil.which("hb-shape")
     if not hb_shape:
@@ -108,8 +135,14 @@ def main() -> int:
         else:
             print(f"PASS {label}")
 
-    print(f"\n{len(CASES) - failures}/{len(CASES)} shaping regression cases passed.")
-    return 1 if failures else 0
+    mvs_failures = 0
+    for direction in ("ltr", "ttb"):
+        if not check_mvs_direction(hb_shape, direction):
+            mvs_failures += 1
+    total = len(CASES) + 2
+    passed = total - failures - mvs_failures
+    print(f"\n{passed}/{total} shaping regression checks passed.")
+    return 1 if failures or mvs_failures else 0
 
 
 if __name__ == "__main__":

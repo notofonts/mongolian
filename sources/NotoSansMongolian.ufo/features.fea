@@ -4041,9 +4041,6 @@ feature rclt {
         sub u182D.Hx.init marker.masculine.true' by marker.masculine;
         sub u182D.G.medi marker.masculine.true' by marker.masculine;
         sub u182D.G.fina marker.masculine.true' by marker.masculine;
-        sub u182C.H.init marker.masculine.true' by marker.masculine;
-        sub u182C.G.medi marker.masculine.true' by marker.masculine;
-        sub u182C.H.fina marker.masculine.true' by marker.masculine;
     } III.ig.preprocessing.K;
 
 } rclt;
@@ -4119,6 +4116,9 @@ feature rclt {
         sub u182B.P.init marker.masculine.true by u182B.P.init;
         sub u182B.P.medi marker.masculine.true by u182B.P.medi;
         sub u182B.P.fina marker.masculine.true by u182B.P.fina;
+        sub u182C.H.init marker.masculine.true by u182C.H.init;
+        sub u182C.G.medi marker.masculine.true by u182C.G.medi;
+        sub u182C.H.fina marker.masculine.true by u182C.H.fina;
         sub u182E.M.init marker.masculine.true by u182E.M.init;
         sub u182E.M.medi marker.masculine.true by u182E.M.medi;
         sub u182E.M.fina marker.masculine.true by u182E.M.fina;
@@ -4341,10 +4341,8 @@ feature rclt {
     script DFLT;
     language dflt;
     lookup III.o_u_oe_ue.marked {
-        lookupflag UseMarkFilteringSet [marker.masculine marker.feminine];
+        lookupflag IgnoreMarks;
         sub @MNG-consonant.init [@MNG-o @MNG-u @MNG-oe @MNG-ue]' lookup MNG:marked;
-        sub @MNG-consonant.init marker.masculine [@MNG-o @MNG-u @MNG-oe @MNG-ue]' lookup MNG:marked;
-        sub @MNG-consonant.init marker.feminine [@MNG-o @MNG-u @MNG-oe @MNG-ue]' lookup MNG:marked;
         sub @MNGx-consonant.init [@MNGx-ue]' lookup MNGx:marked;
         sub @MNGx-consonant.init @MNGx-hX @MNGx-ue' lookup MNGx:marked;
         sub @SIB-consonant.init [@SIB-o @SIB-u]' lookup SIB:marked;
@@ -4788,10 +4786,8 @@ feature rclt {
     script DFLT;
     language dflt;
     lookup III.d.marked {
-        lookupflag UseMarkFilteringSet [marker.masculine marker.feminine];
+        lookupflag IgnoreMarks;
         sub @MNG-d.init' lookup MNG:marked @MNG-vowel.fina;
-        sub @MNG-d.init' lookup MNG:marked marker.masculine @MNG-vowel.fina;
-        sub @MNG-d.init' lookup MNG:marked marker.feminine @MNG-vowel.fina;
     } III.d.marked;
 
 } rclt;
@@ -4914,11 +4910,9 @@ feature rclt {
     script DFLT;
     language dflt;
     lookup III.n_j_w_h_g_a.chachlag_onset.MNG_MNGx {
-        lookupflag UseMarkFilteringSet [marker.masculine marker.feminine];
+        lookupflag IgnoreMarks;
         sub [@MNG-n.fina @MNG-j.isol @MNG-j.fina @MNG-w.fina]' lookup MNG:chachlag_onset @mvs.valid [u1820.Aa.isol u1821.Aa.isol];
         sub [@MNG-h.fina @MNG-g.fina]' lookup MNG:chachlag_onset @mvs.valid u1820.Aa.isol;
-        sub [@MNG-h.fina @MNG-g.fina]' lookup MNG:chachlag_onset marker.masculine @mvs.valid u1820.Aa.isol;
-        sub [@MNG-h.fina @MNG-g.fina]' lookup MNG:chachlag_onset marker.feminine @mvs.valid u1820.Aa.isol;
         sub @MNGx-a.fina' lookup MNG:chachlag_onset @mvs.valid u1820.Aa.isol;
     } III.n_j_w_h_g_a.chachlag_onset.MNG_MNGx;
 
@@ -4958,10 +4952,8 @@ feature rclt {
     script DFLT;
     language dflt;
     lookup III.g.chachlag_onset.MNG.GB {
-        lookupflag UseMarkFilteringSet [marker.masculine marker.feminine];
+        lookupflag IgnoreMarks;
         sub @MNG-g.fina' lookup MNG:chachlag_onset_gb @mvs.valid u1821.Aa.isol;
-        sub @MNG-g.fina' lookup MNG:chachlag_onset_gb marker.masculine @mvs.valid u1821.Aa.isol;
-        sub @MNG-g.fina' lookup MNG:chachlag_onset_gb marker.feminine @mvs.valid u1821.Aa.isol;
     } III.g.chachlag_onset.MNG.GB;
 
 } rclt;
@@ -5155,19 +5147,13 @@ feature rclt {
     script DFLT;
     language dflt;
     lookup III.k_g_h.onset_and_devsger_and_gender.MNG_TOD_SIB_MCH {
-        lookupflag UseMarkFilteringSet [marker.masculine marker.feminine];
+        lookupflag IgnoreMarks;
         ignore sub [@MNG-h @MNG-g]' @mvs [@MNG-a.isol @MNG-e.isol];
-        ignore sub [@MNG-h @MNG-g]' marker.masculine @mvs [@MNG-a.isol @MNG-e.isol];
-        ignore sub [@MNG-h @MNG-g]' marker.feminine @mvs [@MNG-a.isol @MNG-e.isol];
         sub [@MNG-h @MNG-g]' lookup MNG:masculine_onset @MNG-vowelMasculine;
-        sub [@MNG-h @MNG-g]' lookup MNG:masculine_onset marker.masculine @MNG-vowelMasculine;
-        sub [@MNG-h @MNG-g]' lookup MNG:masculine_onset marker.feminine @MNG-vowelMasculine;
         sub [@TOD-h @TOD-g]' lookup TOD:masculine_onset @TOD-vowelMasculine;
         sub [@SIB-k @SIB-g @SIB-h]' lookup SIB:masculine_onset @SIB-vowelMasculine;
         sub [@MCH-k @MCH-g @MCH-h]' lookup MCH:masculine_onset @MCH-vowelMasculine;
         sub [@MNG-h @MNG-g]' lookup MNG:feminine [@MNG-vowelFeminine @MNG-vowelNeuter];
-        sub [@MNG-h @MNG-g]' lookup MNG:feminine marker.masculine [@MNG-vowelFeminine @MNG-vowelNeuter];
-        sub [@MNG-h @MNG-g]' lookup MNG:feminine marker.feminine [@MNG-vowelFeminine @MNG-vowelNeuter];
         sub [@TOD-h @TOD-g]' lookup TOD:feminine [@TOD-vowelFeminine @TOD-vowelNeuter];
         sub [@SIB-k @SIB-g @SIB-h]' lookup SIB:feminine [@SIB-vowelFeminine @SIB-vowelNeuter];
         sub [@MCH-k @MCH-g @MCH-h]' lookup MCH:feminine [@MCH-vowelFeminine @MCH-vowelNeuter];
@@ -5264,10 +5250,8 @@ feature rclt {
     script DFLT;
     language dflt;
     lookup III.g_h.onset_and_devsger_and_gender.B.MNG {
-        lookupflag UseMarkFilteringSet [marker.masculine marker.feminine];
+        lookupflag IgnoreMarks;
         sub [@MNG-h.init @MNG-g.init]' lookup MNG:feminine @MNG-consonant;
-        sub [@MNG-h.init @MNG-g.init]' lookup MNG:feminine marker.masculine @MNG-consonant;
-        sub [@MNG-h.init @MNG-g.init]' lookup MNG:feminine marker.feminine @MNG-consonant;
     } III.g_h.onset_and_devsger_and_gender.B.MNG;
 
 } rclt;
@@ -5430,7 +5414,7 @@ feature rclt {
         sub @MNG-t' lookup MNG:devsger [@MNG-ee @MNG-consonant];
         sub @MNG-sh.init' lookup MNG:dotless @MNG-i.medi;
         sub @MNG-sh.medi' lookup MNG:dotless [@MNG-i.medi @MNG-i.fina];
-        sub [@MNG-s.medi @MNG-d.medi] @MNG-g.medi' lookup MNG:dotless @MNG-vowelMasculine;
+        sub [@MNG-s @MNG-d] @MNG-g.medi' lookup MNG:dotless @MNG-vowelMasculine;
         sub [@MNG-s @MNG-d] @MNG-g.fina' lookup MNG:dotless @mvs u1820.Aa.isol;
     } III.t_sh_g.MNG.GB;
 

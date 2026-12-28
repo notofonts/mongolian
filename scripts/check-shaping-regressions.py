@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assert the eight glyph-selection regressions documented in upstream issue #56.
+"""Assert upstream issue #56 regressions and default MVS shaping in both directions.
 
 Run after building the Google Fonts/full TTF:
   python3 scripts/check-shaping-regressions.py [path/to/font.ttf]
@@ -73,8 +73,8 @@ CASES = [
 ]
 
 
-# MVS shaping must also run in vertical writing. Verify default feature activation
-# in both directions against the actual glyphs selected by HarfBuzz.
+# MVS shaping must work with the font’s default feature plan in both directions.
+# Do not force rclt on here: doing so would hide the vertical-layout regression.
 MVS_CASE = (
     "ᠰᠢᠨ᠎ᠡ",
     "U+1830,U+1822,U+1828,U+180E,U+1821",
@@ -85,8 +85,6 @@ def check_mvs_direction(hb_shape: str, direction: str) -> bool:
     label, codepoints = MVS_CASE
     command = [hb_shape, f"--direction={direction}", "--language=mn",
                "--script=Mong", "-u", codepoints, str(FONT)]
-    if direction == "ttb":
-        command.insert(1, "--features=rclt=1")
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode:
         print(f"FAIL {label} ({direction}): hb-shape exited {result.returncode}")

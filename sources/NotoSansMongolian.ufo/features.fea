@@ -9386,6 +9386,8 @@ feature mark {
 feature rlig {
     script mong;
     language dflt;
+    # Preserve MVS through the default vertical required-ligature stage.
+    lookup III.mvs.preserving.A;
     lookup MNG:chachlag_onset;
     lookup IIb.chachlag_onset.mvs;
     lookup _.narrow;

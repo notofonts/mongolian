@@ -1,6 +1,8 @@
 name: Build, QA, Release
 
-on: push
+on:
+  push:
+  workflow_dispatch:
 
 permissions:
   pages: write
@@ -11,4 +13,3 @@ jobs:
   build_font:
     uses: notofonts/notobuilder/.github/workflows/build.yaml@main
     secrets: inherit
-

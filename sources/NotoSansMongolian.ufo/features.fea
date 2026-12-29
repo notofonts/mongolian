@@ -9379,3 +9379,51 @@ feature mark {
     language TOD;
     lookup Ib.marks.posit;
 } mark;
+
+# Vertical Mongolian shaping: ensure the MVS chachlag sequence is applied
+# by HarfBuzz's required-ligature stage as well as the horizontal rclt stage.
+# Mongolian language systems are explicit in the font; registering rlig only
+# for dflt leaves real mn/MNG shaping without these lookups.
+feature rlig {
+    script mong;
+    language dflt;
+    sub u1828.A.fina' mvs.narrow u1821.A.isol by u1828.N.fina.mvs mvs.narrow u1821.Aa.isol;
+    lookup III.mvs.preserving.A;
+    lookup MNG:chachlag_onset;
+    lookup IIb.chachlag_onset.mvs;
+    lookup _.narrow;
+    lookup MNG:chachlag;
+    lookup IIb.cleanup.mvs.wide;
+    language MCH;
+    sub u1828.A.fina' mvs.narrow u1821.A.isol by u1828.N.fina.mvs mvs.narrow u1821.Aa.isol;
+    lookup III.mvs.preserving.A;
+    lookup MNG:chachlag_onset;
+    lookup IIb.chachlag_onset.mvs;
+    lookup _.narrow;
+    lookup MNG:chachlag;
+    lookup IIb.cleanup.mvs.wide;
+    language MNG;
+    sub u1828.A.fina' mvs.narrow u1821.A.isol by u1828.N.fina.mvs mvs.narrow u1821.Aa.isol;
+    lookup III.mvs.preserving.A;
+    lookup MNG:chachlag_onset;
+    lookup IIb.chachlag_onset.mvs;
+    lookup _.narrow;
+    lookup MNG:chachlag;
+    lookup IIb.cleanup.mvs.wide;
+    language SIB;
+    sub u1828.A.fina' mvs.narrow u1821.A.isol by u1828.N.fina.mvs mvs.narrow u1821.Aa.isol;
+    lookup III.mvs.preserving.A;
+    lookup MNG:chachlag_onset;
+    lookup IIb.chachlag_onset.mvs;
+    lookup _.narrow;
+    lookup MNG:chachlag;
+    lookup IIb.cleanup.mvs.wide;
+    language TOD;
+    sub u1828.A.fina' mvs.narrow u1821.A.isol by u1828.N.fina.mvs mvs.narrow u1821.Aa.isol;
+    lookup III.mvs.preserving.A;
+    lookup MNG:chachlag_onset;
+    lookup IIb.chachlag_onset.mvs;
+    lookup _.narrow;
+    lookup MNG:chachlag;
+    lookup IIb.cleanup.mvs.wide;
+} rlig;
